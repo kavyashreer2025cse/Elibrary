@@ -1,7 +1,15 @@
 import axios from 'axios';
 
 // Leave VITE_API_URL empty in local dev so Vite proxies /api and /uploads to http://127.0.0.1:5001
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const stripTrailingSlashes = (url = '') => {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') {
+    end -= 1;
+  }
+  return url.slice(0, end);
+};
+
+const API_BASE = stripTrailingSlashes(import.meta.env.VITE_API_URL || '');
 
 const api = axios.create({
   baseURL: `${API_BASE}/api`,
