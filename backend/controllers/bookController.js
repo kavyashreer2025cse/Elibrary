@@ -167,8 +167,16 @@ const updateBook = async (req, res, next) => {
     if (isbn !== undefined) book.isbn = isbn.trim();
     if (publishedYear !== undefined) book.publishedYear = publishedYear ? Number(publishedYear) : undefined;
     if (pages !== undefined) book.pages = pages ? Number(pages) : undefined;
-    if (totalCopies !== undefined) book.totalCopies = Math.max(0, Number(totalCopies));
-    if (availableCopies !== undefined) book.availableCopies = Math.max(0, Number(availableCopies));
+    if (totalCopies !== undefined) {
+      const nextTotal = Math.max(0, Number(totalCopies));
+      book.totalCopies = nextTotal;
+      if (availableCopies === undefined) {
+        book.availableCopies = Math.min(book.availableCopies, nextTotal);
+      }
+    }
+    if (availableCopies !== undefined) {
+      book.availableCopies = Math.min(book.totalCopies, Math.max(0, Number(availableCopies)));
+    }
     if (req.file) book.coverImage = `/uploads/${req.file.filename}`;
 
     await book.save();
@@ -193,6 +201,7 @@ const deleteBook = async (req, res, next) => {
       Review.deleteMany({ book: book._id }),
       Collection.deleteMany({ book: book._id }),
       Borrow.deleteMany({ book: book._id }),
+      Post.updateMany({ book: book._id }, { $set: { book: null } }),
     ]);
 
     res.json({ message: 'Book deleted successfully.' });

@@ -29,10 +29,24 @@ const errorHandler = (err, req, res, next) => {
       .join('. ');
   }
 
-  // Multer file size error
+  // Multer upload errors
   if (err.code === 'LIMIT_FILE_SIZE') {
     statusCode = 400;
     message = 'File is too large. Maximum allowed size is 5MB.';
+  } else if (err.name === 'MulterError') {
+    statusCode = 400;
+    message = err.message || 'File upload failed.';
+  }
+
+  // JWT errors
+  if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
+    statusCode = 401;
+    message = 'Invalid or expired authentication token.';
+  }
+
+  // CORS origin rejection
+  if (err.message && err.message.startsWith('CORS blocked for origin:')) {
+    statusCode = 403;
   }
 
   res.status(statusCode).json({

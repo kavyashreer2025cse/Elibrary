@@ -504,13 +504,50 @@ export default function AdminDashboard() {
                     <strong>{c.user?.fullName}:</strong> {c.text}
                   </div>
                   <div style={{ display: 'flex', gap: 6 }}>
-                    <button className="btn btn-secondary btn-sm" onClick={() => handleDismiss('comment', c._id)}>
+                    <button type="button" className="btn btn-secondary btn-sm" onClick={() => handleDismiss('comment', c._id)}>
                       Dismiss
                     </button>
                     <button
+                      type="button"
                       className="btn btn-danger btn-sm"
                       onClick={() =>
                         setConfirmState({ open: true, type: 'comment', id: c._id, label: 'this comment' })
+                      }
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {moderation.reportedReviews.length > 0 && (
+            <div className="card admin-table-wrap">
+              <h3 style={{ marginBottom: 12 }}>Reported Reviews</h3>
+              {moderation.reportedReviews.map((r) => (
+                <div
+                  key={r._id}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    padding: '10px 0',
+                    borderBottom: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <div>
+                    <strong>{r.user?.fullName}</strong> on <em>{r.book?.title}</em>: {r.comment || r.title}
+                  </div>
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button type="button" className="btn btn-secondary btn-sm" onClick={() => handleDismiss('review', r._id)}>
+                      Dismiss
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-danger btn-sm"
+                      onClick={() =>
+                        setConfirmState({ open: true, type: 'review', id: r._id, label: 'this review' })
                       }
                     >
                       Delete

@@ -1,13 +1,23 @@
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
-    console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
-  } catch (error) {
-    console.error(`MongoDB connection error: ${error.message}`);
-    process.exit(1);
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI is missing in backend/.env');
   }
+
+  mongoose.connection.on('error', (err) => {
+    console.error(`MongoDB runtime error: ${err.message}`);
+  });
+
+  mongoose.connection.on('disconnected', () => {
+    console.warn('MongoDB disconnected.');
+  });
+
+  const conn = await mongoose.connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 10000,
+  });
+  console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
+  return conn;
 };
 
 module.exports = connectDB;

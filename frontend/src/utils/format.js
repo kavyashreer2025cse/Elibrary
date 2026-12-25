@@ -54,5 +54,10 @@ export const COLLECTION_CATEGORIES = [
 ];
 
 export function getErrorMessage(error, fallback = 'Something went wrong. Please try again.') {
-  return error?.response?.data?.message || error?.message || fallback;
+  return (
+    error?.response?.data?.message ||
+    error?.friendlyMessage ||
+    error?.message ||
+    fallback
+  );
 }

@@ -86,7 +86,7 @@ npm install
 npm run seed
 npm run dev
 ```
-The API runs at `http://localhost:5000`.
+The API runs at `http://localhost:5001`.
 
 ### 3. Frontend Setup
 ```bash
@@ -94,7 +94,7 @@ cd frontend
 npm install
 npm run dev
 ```
-The app runs at `http://localhost:5173`.
+The app runs at `http://localhost:5174`.
 
 ## API Documentation
 
