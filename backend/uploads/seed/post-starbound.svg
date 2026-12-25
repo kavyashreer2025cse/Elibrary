@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#pbg)"/>
+  
+      <circle cx="620" cy="120" r="170" fill="#60a5fa" fill-opacity="0.32"/>
+      <circle cx="160" cy="380" r="140" fill="#ffffff" fill-opacity="0.08"/>
+      <circle cx="520" cy="310" r="95" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <rect x="440" y="130" width="180" height="240" rx="14" fill="#0f172a" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.25" transform="rotate(-6 530 250)"/>
+      <rect x="485" y="155" width="160" height="215" rx="12" fill="#60a5fa" fill-opacity="0.35" stroke="#ffffff" stroke-opacity="0.4" transform="rotate(5 565 262)"/>
+    
+  <rect x="48" y="122" width="110" height="28" rx="14" fill="#ffffff" fill-opacity="0.18"/>
+  <text x="64" y="141" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="1.2">BOOK NOTE</text>
+  <text x="48" y="212" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ffffff">Starbound Almanac</text>
+  <text x="48" y="256" font-family="Inter, Arial, sans-serif" font-size="19" fill="#e2e8f0" fill-opacity="0.92">Recovered logs beyond the Kuiper Belt</text>
+  <line x1="48" y1="296" x2="130" y2="296" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  <text x="48" y="390" font-family="Inter, Arial, sans-serif" font-size="13" fill="#e2e8f0" fill-opacity="0.75" letter-spacing="1.5">CURATED ON SOCIAL ELIBRARY</text>
+</svg>

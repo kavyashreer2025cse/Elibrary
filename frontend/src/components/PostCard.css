@@ -1,0 +1,211 @@
+.post-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeSlideUp 0.4s var(--ease-out) both;
+}
+
+.post-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.post-author-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.post-author-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+}
+
+.post-author-link:hover .post-author-name {
+  color: var(--brand-primary);
+}
+
+.post-timestamp {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.post-menu-wrap {
+  position: relative;
+}
+
+.post-dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 170px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  z-index: 40;
+  animation: modalPop 0.18s var(--ease-spring);
+}
+
+.post-caption {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-book-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.post-book-chip:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-soft);
+  transform: translateX(3px);
+}
+
+.post-book-thumb {
+  width: 38px;
+  height: 52px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+
+.post-book-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.post-book-meta strong {
+  display: block;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-book-meta span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.post-media {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-soft);
+  cursor: pointer;
+}
+
+.post-media img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.post-media:hover img {
+  transform: scale(1.025);
+}
+
+.like-burst-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #ffffff;
+  filter: drop-shadow(0 6px 20px rgba(244, 63, 94, 0.7));
+  animation: burstPop 0.65s var(--ease-spring) forwards;
+}
+
+@keyframes burstPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+.post-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2px;
+}
+
+.post-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 11px;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-spring);
+}
+
+.action-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.action-btn:active {
+  transform: scale(0.92);
+}
+
+.action-btn.is-liked {
+  color: var(--accent-rose);
+}
+
+.action-btn.is-liked svg {
+  animation: heartBurst 0.42s var(--ease-spring);
+}
+
+.action-btn.is-bookmarked {
+  color: var(--brand-primary);
+}
+
+@media (max-width: 600px) {
+  .post-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+}

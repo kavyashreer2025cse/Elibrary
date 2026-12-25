@@ -1,0 +1,178 @@
+.book-details-hero {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.book-cover-large {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 36 / 52;
+  background: var(--brand-gradient);
+}
+
+.book-cover-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.book-info-col h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  line-height: 1.15;
+}
+
+.book-author-line {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.book-rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.book-description {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 720px;
+}
+
+.book-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.book-meta-tile {
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.book-meta-tile span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.book-meta-tile strong {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.book-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.shelf-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shelf-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-soft);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.shelf-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.shelf-pill.is-active {
+  background: var(--brand-soft);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.book-details-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.review-form-card {
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.review-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.review-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 960px) {
+  .book-details-hero {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .book-details-layout {
+    grid-template-columns: 1fr;
+  }
+  .book-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 660px) {
+  .book-details-hero {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .book-cover-large {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+  .book-info-col h1 {
+    font-size: 1.65rem;
+  }
+}

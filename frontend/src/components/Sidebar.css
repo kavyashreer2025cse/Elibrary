@@ -1,0 +1,114 @@
+.sidebar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-mini-card {
+  overflow: hidden;
+  padding-bottom: 18px;
+}
+
+.profile-mini-banner {
+  height: 92px;
+  margin: 12px 12px 0;
+  border-radius: 14px;
+  background: var(--brand-gradient);
+  overflow: hidden;
+  position: relative;
+}
+
+.profile-mini-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-mini-avatar-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -36px;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-mini-info {
+  text-align: center;
+  padding: 10px 16px 0;
+}
+
+.profile-mini-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.profile-mini-handle {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.profile-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.profile-mini-stat strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.profile-mini-stat span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.profile-mini-cta {
+  padding: 0 16px;
+}
+
+/* Shortcuts Card (CozMeet inspired) */
+.shortcuts-card {
+  padding: 18px;
+}
+
+.shortcuts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.shortcut-item:hover {
+  background: var(--bg-surface-hover);
+  transform: translateX(3px);
+}
+
+.shortcut-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}

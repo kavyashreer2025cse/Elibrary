@@ -1,0 +1,116 @@
+.collections-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.collections-header h1 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.collections-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.collection-tab-card {
+  padding: 16px 18px;
+  text-align: left;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  transition: all 0.22s var(--ease-out);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.collection-tab-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+.collection-tab-card.is-active {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: var(--shadow-brand);
+}
+
+.collection-tab-card strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.collection-tab-card span {
+  font-size: 0.78rem;
+  opacity: 0.78;
+}
+
+.collection-count-pill {
+  min-width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--bg-surface-soft);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.collection-tab-card.is-active .collection-count-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.collection-item-wrap {
+  position: relative;
+}
+
+.collection-remove-btn {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(8, 18, 36, 0.8);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.collection-item-wrap:hover .collection-remove-btn {
+  opacity: 1;
+}
+
+.collection-remove-btn:hover {
+  background: var(--accent-rose);
+  transform: scale(1.08);
+}
+
+@media (max-width: 900px) {
+  .collections-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .collection-remove-btn {
+    opacity: 1;
+  }
+}

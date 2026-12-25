@@ -1,0 +1,27 @@
+.rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.star-btn {
+  color: var(--text-muted);
+  display: inline-flex;
+  padding: 1px;
+  transition: transform 0.18s var(--ease-spring), color 0.15s ease;
+}
+
+.star-btn.is-filled {
+  color: #f59e0b;
+}
+
+.star-btn.is-interactive:hover {
+  transform: scale(1.22);
+}
+
+.rating-value {
+  margin-left: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}

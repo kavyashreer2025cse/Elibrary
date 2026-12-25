@@ -1,0 +1,20 @@
+.notifications-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.notifications-header h1 {
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+}
+
+.notifications-card {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
